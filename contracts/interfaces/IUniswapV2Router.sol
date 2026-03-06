@@ -36,6 +36,14 @@ interface IUniswapV2Router {
         payable
         returns (uint256[] memory amounts);
 
+    function swapExactTokensForETH(
+        uint256 amountIn,
+        uint256 amountOutMin,
+        address[] calldata path,
+        address to,
+        uint256 deadline
+    ) external payable returns (uint256[] memory amounts);
+
     function addLiquidity(
         address tokenA,
         address tokenB,
@@ -100,8 +108,8 @@ interface IUniswapV2Router {
         returns (uint256 amountIn);
     function getAmountsOut(uint256 amountIn, address[] calldata path) external view returns (uint256[] memory amounts);
     function getAmountsIn(uint256 amountOut, address[] calldata path) external view returns (uint256[] memory amounts);
-    function getReserves(address factory, address tokenA, address tokenB) external view returns (uint reserveA, uint reserveB);
-
-
-
+    function getReserves(address factory, address tokenA, address tokenB)
+        external
+        view
+        returns (uint256 reserveA, uint256 reserveB);
 }

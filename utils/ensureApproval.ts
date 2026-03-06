@@ -1,17 +1,23 @@
 import { BaseContract, Signer } from "ethers"
+import { ethers } from "hardhat"
 
-export async function ensureApproval<T extends BaseContract>(
-	token: T,
+type GenericContract = BaseContract & { [key: string]: any }
+
+export async function ensureApproval(
+	token: GenericContract,
 	owner: string,
 	spender: string,
 	amount: bigint,
 	signer: Signer,
 ) {
-	const allowance = await (token as any).allowance(owner, spender)
+	const allowance = await token.allowance(owner, spender)
 
 	if (allowance < amount) {
 		console.log(`Approving ${spender}...`)
-		const tx = await (token as any).connect(signer).approve(spender, amount)
+		const tx = await (token.connect(signer) as any).approve(spender, amount, {
+			maxFeePerGas: ethers.parseUnits("100", "gwei"),
+			maxPriorityFeePerGas: ethers.parseUnits("2", "gwei"),
+		})
 		await tx.wait()
 	}
 }
